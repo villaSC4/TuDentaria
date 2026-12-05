@@ -14,6 +14,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 
     boolean existsByPacienteDni(String dni);
 
+    boolean existsByPacienteId(Integer pacienteId);
+
     /** Cuántos usuarios tienen un rol dado (para no dejar el sistema sin administradores). - validaciones */
     long countByRoles_Nombre(String nombreRol);
 }

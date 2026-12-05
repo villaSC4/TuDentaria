@@ -1,0 +1,44 @@
+.blog-section {
+  background-color: var(--color-fondo-suave);
+}
+
+.blog-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 1.5rem;
+}
+
+.blog-card-item {
+  display: flex;
+  min-width: 0;
+}
+
+.blog-card {
+  min-height: 500px;
+}
+
+.blog-card-image {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.25rem;
+  border-radius: 12px;
+}
+
+.blog-card-meta,
+.blog-card-title,
+.blog-card-description {
+  width: 100%;
+}
+
+@media (min-width: 576px) {
+  .blog-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .blog-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

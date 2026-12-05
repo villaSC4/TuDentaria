@@ -1,6 +1,7 @@
 import { RouterLink } from "@angular/router";
 import { Component, inject, signal } from "@angular/core";
 import { CommonModule } from "@angular/common";
+import { HttpErrorResponse } from "@angular/common/http";
 import {
   ReactiveFormsModule,
   FormBuilder,
@@ -12,15 +13,23 @@ import { finalize } from "rxjs";
 import { ApiService } from "../../core/api.service";
 import { AuthService } from "../../core/auth.service";
 import { FieldErrorComponent } from "../../shared/field-error";
+import { GoogleSignInComponent } from "./google-sign-in";
 import {
   aplicarErrores,
   limpiarErroresServidor,
+  mensajeErrorAutenticacionGoogle,
 } from "../../shared/form-errors";
 import { Router, ActivatedRoute } from "@angular/router";
 @Component({
   selector: "app-registro",
   standalone: true,
-  imports: [CommonModule, RouterLink, ReactiveFormsModule, FieldErrorComponent],
+  imports: [
+    CommonModule,
+    RouterLink,
+    ReactiveFormsModule,
+    FieldErrorComponent,
+    GoogleSignInComponent,
+  ],
   templateUrl: "./registro.html",
 })
 export class RegistroComponent {
@@ -28,6 +37,7 @@ export class RegistroComponent {
   auth = inject(AuthService);
   fb = inject(FormBuilder);
   router = inject(Router);
+  route = inject(ActivatedRoute);
   mostrarPassword = signal(false);
   mostrarConfirmacion = signal(false);
   error = signal("");
@@ -91,6 +101,25 @@ export class RegistroComponent {
             queryParams: { registrado: 1 },
           }),
         error: (e) => this.error.set(aplicarErrores(this.form, e)),
+      });
+  }
+
+  ingresarConGoogle(credential: string) {
+    if (this.enviando()) {
+      return;
+    }
+    this.error.set("");
+    this.enviando.set(true);
+    this.auth
+      .loginConGoogle(credential)
+      .pipe(finalize(() => this.enviando.set(false)))
+      .subscribe({
+        next: () =>
+          this.auth.redirigirTrasLogin(
+            this.route.snapshot.queryParamMap.get("returnUrl"),
+          ),
+        error: (error: HttpErrorResponse) =>
+          this.error.set(mensajeErrorAutenticacionGoogle(error, this.form)),
       });
   }
 }

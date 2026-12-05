@@ -5,6 +5,7 @@ import com.utp.tudentaria.service.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import org.springframework.security.core.Authentication;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
@@ -16,9 +17,12 @@ public class AdminRestController {
     private final CitaService citas;
     private final DoctorService doctores;
     private final UploadFileService uploads;
+    private final PacienteService pacientes;
     @org.springframework.beans.factory.annotation.Autowired
-    public AdminRestController(UsuarioService usuarios, CitaService citas, DoctorService doctores, UploadFileService uploads) {
-        this.usuarios = usuarios; this.citas = citas; this.doctores = doctores; this.uploads = uploads;
+    public AdminRestController(UsuarioService usuarios, CitaService citas, DoctorService doctores,
+                               UploadFileService uploads, PacienteService pacientes) {
+        this.usuarios = usuarios; this.citas = citas; this.doctores = doctores;
+        this.uploads = uploads; this.pacientes = pacientes;
     }
     @PostMapping("/doctores/{id}/foto")
     public Doctor foto(@PathVariable Integer id, @RequestParam("file") org.springframework.web.multipart.MultipartFile file) throws java.io.IOException {
@@ -39,6 +43,11 @@ public class AdminRestController {
     }
     @GetMapping("/usuarios")
     public List<UsuarioRespuesta> usuarios() { return usuarios.listar().stream().map(UsuarioRespuesta::de).toList(); }
+    @GetMapping("/usuarios/{id}")
+    public UsuarioRespuesta usuario(@PathVariable Integer id) {
+        return usuarios.buscarPorId(id).map(UsuarioRespuesta::de)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado."));
+    }
     @GetMapping("/roles")
     public List<Rol> roles() { return usuarios.listarRoles(); }
     @PostMapping("/usuarios")
@@ -56,6 +65,34 @@ public class AdminRestController {
     }
     @GetMapping("/citas")
     public List<CitaRespuesta> citas() { return citas.listarTodas().stream().map(CitaRespuesta::de).toList(); }
+    @GetMapping("/citas/{id}")
+    public CitaRespuesta cita(@PathVariable Integer id) {
+        return citas.buscarPorId(id).map(CitaRespuesta::de)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cita no encontrada."));
+    }
+    @GetMapping("/pacientes")
+    public List<PacienteRespuesta> pacientes() {
+        return pacientes.listar().stream().map(PacienteRespuesta::de).toList();
+    }
+    @GetMapping("/pacientes/{id}")
+    public PacienteRespuesta paciente(@PathVariable Integer id) {
+        return pacientes.buscarPorId(id).map(PacienteRespuesta::de)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Paciente no encontrado."));
+    }
+    @PostMapping("/pacientes")
+    public ResponseEntity<PacienteRespuesta> crearPaciente(@Valid @RequestBody PacienteAdminForm form) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(PacienteRespuesta.de(pacientes.crear(form)));
+    }
+    @PutMapping("/pacientes/{id}")
+    public PacienteRespuesta actualizarPaciente(@PathVariable Integer id,
+                                                @Valid @RequestBody PacienteAdminForm form) {
+        return PacienteRespuesta.de(pacientes.actualizar(id, form));
+    }
+    @DeleteMapping("/pacientes/{id}")
+    public ResponseEntity<Void> eliminarPaciente(@PathVariable Integer id) {
+        pacientes.eliminar(id);
+        return ResponseEntity.noContent().build();
+    }
     public record Estado(@NotNull EstadoCita estado, @Size(max=1000) String notas) {}
     @PatchMapping("/citas/{id}")
     public CitaRespuesta estado(@PathVariable Integer id, @Valid @RequestBody Estado dto) {

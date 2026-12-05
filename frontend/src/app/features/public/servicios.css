@@ -1,0 +1,38 @@
+.services-section {
+  background-color: var(--color-fondo-suave);
+}
+
+.service-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 1.5rem;
+}
+
+.service-card-item {
+  display: flex;
+  min-width: 0;
+}
+
+.service-card {
+  min-height: 500px;
+}
+
+.service-card-image {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.25rem;
+  border-radius: 12px;
+}
+
+@media (min-width: 576px) {
+  .service-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .service-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

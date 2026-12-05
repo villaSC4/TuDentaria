@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 @RestController
 @RequestMapping("/api/citas")
@@ -18,9 +19,15 @@ public class CitaRestController {
         this.citas = citas; this.usuarios = usuarios; this.repository = repository;
     }
     @PostMapping
+    @Transactional
     public ResponseEntity<CitaRespuesta> solicitar(@Valid @RequestBody SolicitudCitaDTO dto, Authentication auth) {
-        Paciente p = auth == null ? null : usuarios.buscarPorEmail(auth.getName()).orElseThrow().getPaciente();
-        return ResponseEntity.status(201).body(CitaRespuesta.de(citas.solicitar(dto, p)));
+        var usuario = auth == null ? null : usuarios.buscarPorEmail(auth.getName()).orElseThrow();
+        Paciente paciente = usuario == null ? null : usuario.getPaciente();
+        var cita = citas.solicitar(dto, paciente);
+        if (usuario != null && paciente == null) {
+            usuarios.vincularPaciente(usuario.getEmail(), cita.getPaciente());
+        }
+        return ResponseEntity.status(201).body(CitaRespuesta.de(cita));
     }
     @GetMapping("/mias")
     public List<CitaRespuesta> mias(Authentication auth) {

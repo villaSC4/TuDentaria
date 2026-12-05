@@ -40,141 +40,100 @@
   </div>
 </section>
 
-<section class="services-showcase py-5" style="background-color: #7a7a7a">
+<section class="services-showcase py-5">
   <div class="container">
-    <div
-      class="row row-cols-1 row-cols-sm-2 row-cols-md-4 gx-4 gy-4 justify-content-center"
-    >
-      <div class="col text-center d-flex flex-column align-items-center">
-        <div
-          class="icon-circle mb-3 shadow-sm bg-white d-flex align-items-center justify-content-center border border-dark"
-          style="width: 85px; height: 85px; border-radius: 50%"
-        >
-          <i class="fas fa-exclamation-triangle fa-2x text-dark"></i>
-        </div>
-        <div
-          class="bg-white p-2 border border-dark w-100 d-flex align-items-center justify-content-center"
-          style="max-width: 220px; height: 60px"
-        >
-          <h6 class="m-0 fw-bold small text-uppercase">
-            Cuidado de Emergencia
-          </h6>
-        </div>
-        <div
-          class="bg-white p-3 border border-dark mb-3 w-100 d-flex align-items-center justify-content-center"
-          style="max-width: 220px; height: 150px"
-        >
-          <p class="m-0" style="font-size: 0.85rem; line-height: 1.4">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+      <div class="col d-flex">
+        <article class="care-card w-100">
+          <div class="care-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3.5 2.9 19.25h18.2L12 3.5Z" />
+              <path d="M12 9v4.5M12 16.5h.01" />
+            </svg>
+          </div>
+          <h3 class="care-card-title">Cuidado de Emergencia</h3>
+          <p class="care-card-description">
             No dude en buscar ayuda. La atención dental urgente suele recibirse
             el mismo día.
           </p>
-        </div>
-        <button
-          class="btn btn-showcase-custom px-4"
-          data-bs-toggle="modal"
-          data-bs-target="#modalEmergencia"
-        >
-          Leer Más
-        </button>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalEmergencia"
+          >
+            Leer Más <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
 
-      <div class="col text-center d-flex flex-column align-items-center">
-        <div
-          class="icon-circle mb-3 shadow-sm bg-white d-flex align-items-center justify-content-center border border-dark"
-          style="width: 85px; height: 85px; border-radius: 50%"
-        >
-          <i class="fas fa-tooth fa-2x text-dark"></i>
-        </div>
-        <div
-          class="bg-white p-2 border border-dark w-100 d-flex align-items-center justify-content-center"
-          style="max-width: 220px; height: 60px"
-        >
-          <h6 class="m-0 fw-bold small text-uppercase">
-            Cuidado Dental General
-          </h6>
-        </div>
-        <div
-          class="bg-white p-3 border border-dark mb-3 w-100 d-flex align-items-center justify-content-center"
-          style="max-width: 220px; height: 150px"
-        >
-          <p class="m-0" style="font-size: 0.85rem; line-height: 1.4">
+      <div class="col d-flex">
+        <article class="care-card w-100">
+          <div class="care-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M7.8 3.75c-2.2 0-3.8 1.65-3.8 4.05 0 2.22 1.12 3.9 1.9 5.75.62 1.48.86 4.8 2.22 5.15 1.22.31 1.2-4.1 2.38-5.25.77-.75 1.25-.75 2.02 0 1.18 1.15 1.16 5.56 2.38 5.25 1.36-.35 1.6-3.67 2.22-5.15.78-1.85 1.9-3.53 1.9-5.75 0-2.4-1.6-4.05-3.8-4.05-1.35 0-2.1.82-3.7.82s-2.35-.82-3.72-.82Z"
+              />
+            </svg>
+          </div>
+          <h3 class="care-card-title">Cuidado Dental General</h3>
+          <p class="care-card-description">
             La odontología general es para pacientes de todas las edades que
             ofrecen un cuidado dental completo e integral.
           </p>
-        </div>
-        <button
-          class="btn btn-showcase-custom px-4"
-          data-bs-toggle="modal"
-          data-bs-target="#modalGeneral"
-        >
-          Leer Más
-        </button>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalGeneral"
+          >
+            Leer Más <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
 
-      <div class="col text-center d-flex flex-column align-items-center">
-        <div
-          class="icon-circle mb-3 shadow-sm bg-white d-flex align-items-center justify-content-center border border-dark"
-          style="width: 85px; height: 85px; border-radius: 50%"
-        >
-          <i class="fas fa-vial fa-2x text-dark"></i>
-        </div>
-        <div
-          class="bg-white p-2 border border-dark w-100 d-flex align-items-center justify-content-center"
-          style="max-width: 220px; height: 60px"
-        >
-          <h6 class="m-0 fw-bold small text-uppercase">
-            Odontología Restauradora
-          </h6>
-        </div>
-        <div
-          class="bg-white p-3 border border-dark mb-3 w-100 d-flex align-items-center justify-content-center"
-          style="max-width: 220px; height: 150px"
-        >
-          <p class="m-0" style="font-size: 0.85rem; line-height: 1.4">
+      <div class="col d-flex">
+        <article class="care-card w-100">
+          <div class="care-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 3.5h6M10 3.5v5l-4.1 7.1A3.25 3.25 0 0 0 8.7 20.5h6.6a3.25 3.25 0 0 0 2.8-4.9L14 8.5v-5" />
+              <path d="M8 15h8" />
+            </svg>
+          </div>
+          <h3 class="care-card-title">Odontología Restauradora</h3>
+          <p class="care-card-description">
             Trabajamos para crear sonrisas Juveniles para pacientes cuyos
             dientes naturales requieren reemplazo.
           </p>
-        </div>
-        <button
-          class="btn btn-showcase-custom px-4"
-          data-bs-toggle="modal"
-          data-bs-target="#modalRestauradora"
-        >
-          Leer Más
-        </button>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalRestauradora"
+          >
+            Leer Más <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
 
-      <div class="col text-center d-flex flex-column align-items-center">
-        <div
-          class="icon-circle mb-3 shadow-sm bg-white d-flex align-items-center justify-content-center border border-dark"
-          style="width: 85px; height: 85px; border-radius: 50%"
-        >
-          <i class="far fa-smile fa-2x text-dark"></i>
-        </div>
-        <div
-          class="bg-white p-2 border border-dark w-100 d-flex align-items-center justify-content-center"
-          style="max-width: 220px; height: 60px"
-        >
-          <h6 class="m-0 fw-bold small text-uppercase">
-            Odontología Cosmética
-          </h6>
-        </div>
-        <div
-          class="bg-white p-3 border border-dark mb-3 w-100 d-flex align-items-center justify-content-center"
-          style="max-width: 220px; height: 150px"
-        >
-          <p class="m-0" style="font-size: 0.85rem; line-height: 1.4">
+      <div class="col d-flex">
+        <article class="care-card w-100">
+          <div class="care-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M8 14.5s1.35 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01" />
+            </svg>
+          </div>
+          <h3 class="care-card-title">Odontología Cosmética</h3>
+          <p class="care-card-description">
             Una sonrisa bonita contribuye a un mejor estado de ánimo y aumenta
             la autoestima.
           </p>
-        </div>
-        <button
-          class="btn btn-showcase-custom px-4"
-          data-bs-toggle="modal"
-          data-bs-target="#modalCosmetica"
-        >
-          Leer Más
-        </button>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalCosmetica"
+          >
+            Leer Más <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
     </div>
   </div>
@@ -287,143 +246,85 @@
   </div>
 </div>
 
-<section class="services-section container py-5">
-  <div class="section-header text-center mb-5">
-    <h2 class="fw-bold text-uppercase">NUESTROS SERVICIOS</h2>
-    <p
-      class="mx-auto text-muted mt-3"
-      style="max-width: 800px; font-size: 0.9rem"
-    >
-      Todos nuestros tratamientos y servicios se brindan en una clínica cómoda,
-      diseñada con estándares de alta calidad.
-    </p>
-  </div>
-
-  <div class="row g-4 justify-content-center">
-    <div class="col-md-4 text-center d-flex flex-column align-items-center">
-      <div
-        class="p-4 w-100 bg-body-tertiary border-0 shadow-sm"
-        style="min-height: 520px; border-radius: 8px"
+<section class="services-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2 class="fw-bold text-uppercase">NUESTROS SERVICIOS</h2>
+      <p
+        class="mx-auto text-muted mt-3"
+        style="max-width: 800px; font-size: 0.9rem"
       >
-        <div
-          class="mb-4 border border-dark overflow-hidden mx-auto"
-          style="max-width: 90%"
-        >
+        Todos nuestros tratamientos y servicios se brindan en una clínica cómoda,
+        diseñada con estándares de alta calidad.
+      </p>
+    </div>
+
+    <div class="service-card-grid">
+      <div class="service-card-item">
+        <article class="care-card service-card w-100">
           <img
             src="/img/rehabilitacion(2).png"
-            class="img-fluid w-100"
+            class="service-card-image"
             alt="Rehabilitación"
-            style="aspect-ratio: 3 / 5; object-fit: cover"
           />
-        </div>
-        <h5 class="fw-bold mb-2">Rehabilitación Dental</h5>
-        <p class="text-muted px-2" style="font-size: 0.85rem">
-          Te ayudamos a volver a sonreír con confianza. Recupera la
-          funcionalidad y estética de tu boca.
-        </p>
+          <h5 class="care-card-title">Rehabilitación Dental</h5>
+          <p class="care-card-description">
+            Te ayudamos a volver a sonreír con confianza. Recupera la
+            funcionalidad y estética de tu boca.
+          </p>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalRehabilita"
+          >
+            LEER MÁS <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
-      <button
-        class="btn btn-outline-dark mt-3 px-4 fw-bold rounded-1"
-        data-bs-toggle="modal"
-        data-bs-target="#modalRehabilita"
-        style="transition: 0.3s"
-        (mouseenter)="
-          $any($event.currentTarget).style.backgroundColor = '#00BCD4';
-          $any($event.currentTarget).style.borderColor = '#00BCD4';
-          $any($event.currentTarget).style.color = 'white'
-        "
-        (mouseleave)="
-          $any($event.currentTarget).style.backgroundColor = 'transparent';
-          $any($event.currentTarget).style.borderColor = '#212529';
-          $any($event.currentTarget).style.color = '#212529'
-        "
-      >
-        LEER MÁS
-      </button>
-    </div>
 
-    <div class="col-md-4 text-center d-flex flex-column align-items-center">
-      <div
-        class="p-4 w-100 bg-body-tertiary border-0 shadow-sm"
-        style="min-height: 520px; border-radius: 8px"
-      >
-        <div
-          class="mb-4 border border-dark overflow-hidden mx-auto"
-          style="max-width: 90%"
-        >
+      <div class="service-card-item">
+        <article class="care-card service-card w-100">
           <img
             src="/img/periodoncia(2).png"
-            class="img-fluid w-100"
+            class="service-card-image"
             alt="Periodoncia"
-            style="aspect-ratio: 3 / 5; object-fit: cover"
           />
-        </div>
-        <h5 class="fw-bold mb-2">Periodoncia</h5>
-        <p class="text-muted px-2" style="font-size: 0.85rem">
-          Protege tus encías y prevé enfermedades periodontales con nuestros
-          servicios especializados.
-        </p>
+          <h5 class="care-card-title">Periodoncia</h5>
+          <p class="care-card-description">
+            Protege tus encías y prevé enfermedades periodontales con nuestros
+            servicios especializados.
+          </p>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalPeriodoncia"
+          >
+            LEER MÁS <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
-      <button
-        class="btn btn-outline-dark mt-3 px-4 fw-bold rounded-1"
-        data-bs-toggle="modal"
-        data-bs-target="#modalPeriodoncia"
-        style="transition: 0.3s"
-        (mouseenter)="
-          $any($event.currentTarget).style.backgroundColor = '#00BCD4';
-          $any($event.currentTarget).style.borderColor = '#00BCD4';
-          $any($event.currentTarget).style.color = 'white'
-        "
-        (mouseleave)="
-          $any($event.currentTarget).style.backgroundColor = 'transparent';
-          $any($event.currentTarget).style.borderColor = '#212529';
-          $any($event.currentTarget).style.color = '#212529'
-        "
-      >
-        LEER MÁS
-      </button>
-    </div>
 
-    <div class="col-md-4 text-center d-flex flex-column align-items-center">
-      <div
-        class="p-4 w-100 bg-body-tertiary border-0 shadow-sm"
-        style="min-height: 520px; border-radius: 8px"
-      >
-        <div
-          class="mb-4 border border-dark overflow-hidden mx-auto"
-          style="max-width: 90%"
-        >
+      <div class="service-card-item">
+        <article class="care-card service-card w-100">
           <img
-            src="/img/cirugia-dental.jpg"
-            class="img-fluid w-100"
+            src="img/cirugia-dental (2).jpg"
+            class="service-card-image"
             alt="Cirugía Dental"
-            style="aspect-ratio: 3 / 5; object-fit: cover"
           />
-        </div>
-        <h5 class="fw-bold mb-2">Cirugía Dental</h5>
-        <p class="text-muted px-2" style="font-size: 0.85rem">
-          Nos especializamos en la extracción de terceros molares (muelas del
-          juicio) con total seguridad.
-        </p>
+          <h5 class="care-card-title">Cirugía Dental</h5>
+          <p class="care-card-description">
+            Nos especializamos en la extracción de terceros molares (muelas del
+            juicio) con total seguridad.
+          </p>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalCirugia"
+          >
+            LEER MÁS <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
-      <button
-        class="btn btn-outline-dark mt-3 px-4 fw-bold rounded-1"
-        data-bs-toggle="modal"
-        data-bs-target="#modalCirugia"
-        style="transition: 0.3s"
-        (mouseenter)="
-          $any($event.currentTarget).style.backgroundColor = '#00BCD4';
-          $any($event.currentTarget).style.borderColor = '#00BCD4';
-          $any($event.currentTarget).style.color = 'white'
-        "
-        (mouseleave)="
-          $any($event.currentTarget).style.backgroundColor = 'transparent';
-          $any($event.currentTarget).style.borderColor = '#212529';
-          $any($event.currentTarget).style.color = '#212529'
-        "
-      >
-        LEER MÁS
-      </button>
     </div>
   </div>
 </section>
