@@ -1,4 +1,9 @@
 /* Adaptaciones de integración; el diseño viene del CSS original de Thymeleaf. */
+:root {
+  --color-primario: #00bcd4;
+  --color-fondo-suave: #fbfdfd;
+}
+
 app-root,
 app-header,
 app-footer,
@@ -69,5 +74,89 @@ app-field-error .field-error {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+.care-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 320px;
+  height: 100%;
+  padding: 1.75rem 1.5rem;
+  border: 0;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.care-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+.care-card-title {
+  min-height: 2.8rem;
+  margin: 0 0 0.75rem;
+  color: #1f2937;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.care-card-description {
+  margin: 0 0 1.5rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.care-card-meta {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: #6b7280;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.care-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primario);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.care-card-link:hover,
+.care-card-link:focus-visible {
+  color: var(--color-primario);
+}
+
+.care-card-link span {
+  display: inline-block;
+  transition: transform 180ms ease;
+}
+
+.care-card-link:hover span,
+.care-card-link:focus-visible span {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .care-card,
+  .care-card-link,
+  .care-card-link span {
+    transition: none;
   }
 }

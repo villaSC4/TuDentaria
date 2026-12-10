@@ -45,7 +45,7 @@
           class="shadow rounded-3 overflow-hidden border border-white border-5"
         >
           <img
-            src="/img/rehabilitacion.jpg"
+            src="/img/serviciosdentales.jpg"
             class="img-fluid w-100 d-block"
             alt="Carillas de Porcelana"
           />
@@ -55,269 +55,151 @@
   </div>
 </section>
 
-<section class="services-section container py-5" id="servicios">
-  <div class="section-header text-center mb-5">
-    <h2 class="fw-bold text-uppercase">NUESTROS SERVICIOS</h2>
-    <p
-      class="mx-auto text-muted mt-3"
-      style="max-width: 800px; font-size: 0.9rem"
-    >
-      Todos nuestros tratamientos y servicios se brindan en una clínica cómoda,
-      diseñada con estándares de alta calidad.
-    </p>
-  </div>
-
-  <div class="row g-4 justify-content-center">
-    <div class="col-md-4 text-center d-flex flex-column align-items-center">
-      <div
-        class="p-4 w-100 bg-body-tertiary border-0 shadow-sm"
-        style="min-height: 520px; border-radius: 8px"
+<section class="services-section py-5" id="servicios">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2 class="fw-bold text-uppercase">NUESTROS SERVICIOS</h2>
+      <p
+        class="mx-auto text-muted mt-3"
+        style="max-width: 800px; font-size: 0.9rem"
       >
-        <div
-          class="mb-4 border border-dark overflow-hidden mx-auto"
-          style="max-width: 90%"
-        >
+        Todos nuestros tratamientos y servicios se brindan en una clínica cómoda,
+        diseñada con estándares de alta calidad.
+      </p>
+    </div>
+
+    <div class="service-card-grid">
+      <div class="service-card-item">
+        <article class="care-card service-card w-100">
           <img
             src="/img/rehabilitacion.jpg"
-            class="img-fluid w-100"
+            class="service-card-image"
             alt="Rehabilitación"
-            style="aspect-ratio: 4 / 5; object-fit: cover"
           />
-        </div>
-        <h5 class="fw-bold mb-2">Rehabilitación Dental</h5>
-        <p class="text-muted px-2" style="font-size: 0.85rem">
-          Te ayudamos a volver a sonreír con confianza. Recupera la
-          funcionalidad y estética de tu boca.
-        </p>
+          <h5 class="care-card-title">Rehabilitación Dental</h5>
+          <p class="care-card-description">
+            Te ayudamos a volver a sonreír con confianza. Recupera la
+            funcionalidad y estética de tu boca.
+          </p>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalRehabilita"
+          >
+            LEER MÁS <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
-      <button
-        class="btn btn-outline-dark mt-3 px-4 fw-bold rounded-1"
-        data-bs-toggle="modal"
-        data-bs-target="#modalRehabilita"
-        style="transition: 0.3s"
-        (mouseenter)="
-          $any($event.currentTarget).style.backgroundColor = '#00BCD4';
-          $any($event.currentTarget).style.borderColor = '#00BCD4';
-          $any($event.currentTarget).style.color = 'white'
-        "
-        (mouseleave)="
-          $any($event.currentTarget).style.backgroundColor = 'transparent';
-          $any($event.currentTarget).style.borderColor = '#212529';
-          $any($event.currentTarget).style.color = '#212529'
-        "
-      >
-        LEER MÁS
-      </button>
-    </div>
 
-    <div class="col-md-4 text-center d-flex flex-column align-items-center">
-      <div
-        class="p-4 w-100 bg-body-tertiary border-0 shadow-sm"
-        style="min-height: 520px; border-radius: 8px"
-      >
-        <div
-          class="mb-4 border border-dark overflow-hidden mx-auto"
-          style="max-width: 90%"
-        >
+      <div class="service-card-item">
+        <article class="care-card service-card w-100">
           <img
             src="/img/periodoncia.jpg"
-            class="img-fluid w-100"
+            class="service-card-image"
             alt="Periodoncia"
-            style="aspect-ratio: 4 / 5; object-fit: cover"
           />
-        </div>
-        <h5 class="fw-bold mb-2">Periodoncia</h5>
-        <p class="text-muted px-2" style="font-size: 0.85rem">
-          Protege tus encías y prevé enfermedades periodontales con nuestros
-          servicios especializados.
-        </p>
+          <h5 class="care-card-title">Periodoncia</h5>
+          <p class="care-card-description">
+            Protege tus encías y prevé enfermedades periodontales con nuestros
+            servicios especializados.
+          </p>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalPeriodoncia"
+          >
+            LEER MÁS <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
-      <button
-        class="btn btn-outline-dark mt-3 px-4 fw-bold rounded-1"
-        data-bs-toggle="modal"
-        data-bs-target="#modalPeriodoncia"
-        style="transition: 0.3s"
-        (mouseenter)="
-          $any($event.currentTarget).style.backgroundColor = '#00BCD4';
-          $any($event.currentTarget).style.borderColor = '#00BCD4';
-          $any($event.currentTarget).style.color = 'white'
-        "
-        (mouseleave)="
-          $any($event.currentTarget).style.backgroundColor = 'transparent';
-          $any($event.currentTarget).style.borderColor = '#212529';
-          $any($event.currentTarget).style.color = '#212529'
-        "
-      >
-        LEER MÁS
-      </button>
-    </div>
 
-    <div class="col-md-4 text-center d-flex flex-column align-items-center">
-      <div
-        class="p-4 w-100 bg-body-tertiary border-0 shadow-sm"
-        style="min-height: 520px; border-radius: 8px"
-      >
-        <div
-          class="mb-4 border border-dark overflow-hidden mx-auto"
-          style="max-width: 90%"
-        >
+      <div class="service-card-item">
+        <article class="care-card service-card w-100">
           <img
-            src="/img/cirugia-dental.jpg"
-            class="img-fluid w-100"
+            src="/img/cirugiadental.jpg"
+            class="service-card-image"
             alt="Cirugía Dental"
-            style="aspect-ratio: 4 / 5; object-fit: cover"
           />
-        </div>
-        <h5 class="fw-bold mb-2">Cirugía Dental</h5>
-        <p class="text-muted px-2" style="font-size: 0.85rem">
-          Nos especializamos en la extracción de terceros molares (muelas del
-          juicio) con total seguridad.
-        </p>
+          <h5 class="care-card-title">Cirugía Dental</h5>
+          <p class="care-card-description">
+            Nos especializamos en la extracción de terceros molares (muelas del
+            juicio) con total seguridad.
+          </p>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalCirugia"
+          >
+            LEER MÁS <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
-      <button
-        class="btn btn-outline-dark mt-3 px-4 fw-bold rounded-1"
-        data-bs-toggle="modal"
-        data-bs-target="#modalCirugia"
-        style="transition: 0.3s"
-        (mouseenter)="
-          $any($event.currentTarget).style.backgroundColor = '#00BCD4';
-          $any($event.currentTarget).style.borderColor = '#00BCD4';
-          $any($event.currentTarget).style.color = 'white'
-        "
-        (mouseleave)="
-          $any($event.currentTarget).style.backgroundColor = 'transparent';
-          $any($event.currentTarget).style.borderColor = '#212529';
-          $any($event.currentTarget).style.color = '#212529'
-        "
-      >
-        LEER MÁS
-      </button>
-    </div>
 
-    <div class="col-md-4 text-center d-flex flex-column align-items-center">
-      <div
-        class="p-4 w-100 bg-body-tertiary border-0 shadow-sm"
-        style="min-height: 520px; border-radius: 8px"
-      >
-        <div
-          class="mb-4 border border-dark overflow-hidden mx-auto"
-          style="max-width: 90%"
-        >
+      <div class="service-card-item">
+        <article class="care-card service-card w-100">
           <img
             src="/img/ortodoncia.jpg"
-            class="img-fluid w-100"
+            class="service-card-image"
             alt="Ortodoncia"
-            style="aspect-ratio: 4 / 5; object-fit: cover"
           />
-        </div>
-        <h5 class="fw-bold mb-2">Ortodoncia</h5>
-        <p class="text-muted px-2" style="font-size: 0.85rem">
-          Alinea tus dientes y mejora tu mordida con nuestras soluciones de
-          ortodoncia modernas y efectivas.
-        </p>
+          <h5 class="care-card-title">Ortodoncia</h5>
+          <p class="care-card-description">
+            Alinea tus dientes y mejora tu mordida con nuestras soluciones de
+            ortodoncia modernas y efectivas.
+          </p>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalOrtodoncia"
+          >
+            LEER MÁS <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
-      <button
-        class="btn btn-outline-dark mt-3 px-4 fw-bold rounded-1"
-        data-bs-toggle="modal"
-        data-bs-target="#modalOrtodoncia"
-        style="transition: 0.3s"
-        (mouseenter)="
-          $any($event.currentTarget).style.backgroundColor = '#00BCD4';
-          $any($event.currentTarget).style.borderColor = '#00BCD4';
-          $any($event.currentTarget).style.color = 'white'
-        "
-        (mouseleave)="
-          $any($event.currentTarget).style.backgroundColor = 'transparent';
-          $any($event.currentTarget).style.borderColor = '#212529';
-          $any($event.currentTarget).style.color = '#212529'
-        "
-      >
-        LEER MÁS
-      </button>
-    </div>
 
-    <div class="col-md-4 text-center d-flex flex-column align-items-center">
-      <div
-        class="p-4 w-100 bg-body-tertiary border-0 shadow-sm"
-        style="min-height: 520px; border-radius: 8px"
-      >
-        <div
-          class="mb-4 border border-dark overflow-hidden mx-auto"
-          style="max-width: 90%"
-        >
+      <div class="service-card-item">
+        <article class="care-card service-card w-100">
           <img
-            src="/img/implantes-dentales.jpg"
-            class="img-fluid w-100"
+            src="/img/implantes.jpg"
+            class="service-card-image"
             alt="Implantes dentales"
-            style="aspect-ratio: 4 / 5; object-fit: cover"
           />
-        </div>
-        <h5 class="fw-bold mb-2">Implantes dentales</h5>
-        <p class="text-muted px-2" style="font-size: 0.85rem">
-          Recupera tu sonrisa con nuestros implantes dentales de última
-          generación.
-        </p>
+          <h5 class="care-card-title">Implantes dentales</h5>
+          <p class="care-card-description">
+            Recupera tu sonrisa con nuestros implantes dentales de última
+            generación.
+          </p>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalImplantes"
+          >
+            LEER MÁS <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
-      <button
-        class="btn btn-outline-dark mt-3 px-4 fw-bold rounded-1"
-        data-bs-toggle="modal"
-        data-bs-target="#modalImplantes"
-        style="transition: 0.3s"
-        (mouseenter)="
-          $any($event.currentTarget).style.backgroundColor = '#00BCD4';
-          $any($event.currentTarget).style.borderColor = '#00BCD4';
-          $any($event.currentTarget).style.color = 'white'
-        "
-        (mouseleave)="
-          $any($event.currentTarget).style.backgroundColor = 'transparent';
-          $any($event.currentTarget).style.borderColor = '#212529';
-          $any($event.currentTarget).style.color = '#212529'
-        "
-      >
-        LEER MÁS
-      </button>
-    </div>
 
-    <div class="col-md-4 text-center d-flex flex-column align-items-center">
-      <div
-        class="p-4 w-100 bg-body-tertiary border-0 shadow-sm"
-        style="min-height: 520px; border-radius: 8px"
-      >
-        <div
-          class="mb-4 border border-dark overflow-hidden mx-auto"
-          style="max-width: 90%"
-        >
+      <div class="service-card-item">
+        <article class="care-card service-card w-100">
           <img
             src="/img/estetica.jpg"
-            class="img-fluid w-100"
+            class="service-card-image"
             alt="Estética Dental"
-            style="aspect-ratio: 4 / 5; object-fit: cover"
           />
-        </div>
-        <h5 class="fw-bold mb-2">Estética Dental</h5>
-        <p class="text-muted px-2" style="font-size: 0.85rem">
-          Diseñamos tu sonrisa perfecta con blanqueamientos, carillas y otros
-          tratamientos cosméticos.
-        </p>
+          <h5 class="care-card-title">Estética Dental</h5>
+          <p class="care-card-description">
+            Diseñamos tu sonrisa perfecta con blanqueamientos, carillas y otros
+            tratamientos cosméticos.
+          </p>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalEstetica"
+          >
+            LEER MÁS <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
-      <button
-        class="btn btn-outline-dark mt-3 px-4 fw-bold rounded-1"
-        data-bs-toggle="modal"
-        data-bs-target="#modalEstetica"
-        style="transition: 0.3s"
-        (mouseenter)="
-          $any($event.currentTarget).style.backgroundColor = '#00BCD4';
-          $any($event.currentTarget).style.borderColor = '#00BCD4';
-          $any($event.currentTarget).style.color = 'white'
-        "
-        (mouseleave)="
-          $any($event.currentTarget).style.backgroundColor = 'transparent';
-          $any($event.currentTarget).style.borderColor = '#212529';
-          $any($event.currentTarget).style.color = '#212529'
-        "
-      >
-        LEER MÁS
-      </button>
     </div>
   </div>
 </section>

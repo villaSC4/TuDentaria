@@ -60,6 +60,133 @@
   </div>
 </div>
 
+<div class="card-table-container mb-4">
+  <div class="row g-3 align-items-end">
+    <div class="col-12 col-md-4">
+      <label class="form-label fw-semibold" for="analyticsFrom">Desde</label>
+      <input
+        id="analyticsFrom"
+        class="form-control"
+        type="date"
+        [value]="desde()"
+        (change)="cambiarDesde($event)"
+      />
+    </div>
+    <div class="col-12 col-md-4">
+      <label class="form-label fw-semibold" for="analyticsTo">Hasta</label>
+      <input
+        id="analyticsTo"
+        class="form-control"
+        type="date"
+        [value]="hasta()"
+        (change)="cambiarHasta($event)"
+      />
+    </div>
+    <div class="col-12 col-md-4 d-flex flex-wrap gap-2">
+      <button
+        class="btn btn-primary-custom"
+        type="button"
+        [disabled]="cargandoAnalitica()"
+        (click)="aplicarFiltros()"
+      >
+        Aplicar filtros
+      </button>
+      <button
+        class="btn btn-outline-secondary"
+        type="button"
+        [disabled]="cargandoAnalitica()"
+        (click)="limpiarFiltros()"
+      >
+        Limpiar
+      </button>
+      <button
+        class="btn btn-outline-primary"
+        type="button"
+        [disabled]="descargando()"
+        (click)="descargarExcel()"
+      >
+        @if (descargando()) {
+          Preparando…
+        } @else {
+          <i class="fas fa-file-excel me-1" aria-hidden="true"></i>Descargar Excel
+        }
+      </button>
+    </div>
+  </div>
+</div>
+
+@if (cargandoAnalitica()) {
+  <p class="loading-state" role="status">Cargando métricas…</p>
+}
+@if (analitica()?.resumen?.citas === 0) {
+  <p class="text-muted text-center py-3" role="status">
+    No hay citas para el período seleccionado.
+  </p>
+}
+
+<div class="row g-4 mb-4">
+  <div class="col-12">
+    <div class="card-table-container h-100 p-3">
+      <h5 class="fw-bold mb-3">Pacientes únicos atendidos por mes</h5>
+      <div style="height: 300px; position: relative">
+        <canvas
+          #pacientesPorMesCanvas
+          role="img"
+          aria-label="Gráfico de líneas de pacientes atendidos por mes"
+        ></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-xl-6">
+    <div class="card-table-container h-100 p-3">
+      <h5 class="fw-bold mb-3">Citas por estado</h5>
+      <div style="height: 300px; position: relative">
+        <canvas
+          #estadosCanvas
+          role="img"
+          aria-label="Gráfico de dona de citas por estado"
+        ></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-xl-6">
+    <div class="card-table-container h-100 p-3">
+      <h5 class="fw-bold mb-3">Tratamientos más solicitados</h5>
+      <div style="height: 300px; position: relative">
+        <canvas
+          #tratamientosCanvas
+          role="img"
+          aria-label="Gráfico horizontal de tratamientos solicitados"
+        ></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-xl-6">
+    <div class="card-table-container h-100 p-3">
+      <h5 class="fw-bold mb-3">Citas atendidas por doctor</h5>
+      <div style="height: 300px; position: relative">
+        <canvas
+          #doctoresCanvas
+          role="img"
+          aria-label="Gráfico de citas atendidas por doctor"
+        ></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-xl-6">
+    <div class="card-table-container h-100 p-3">
+      <h5 class="fw-bold mb-3">Ingresos y ganancia estimada por mes</h5>
+      <div style="height: 300px; position: relative">
+        <canvas
+          #finanzasCanvas
+          role="img"
+          aria-label="Gráfico de ingresos y ganancia estimada por mes"
+        ></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="card-table-container">
   <h5 class="fw-bold mb-3" style="color: var(--primary-color)">
     <i class="fas fa-th-large me-2 text-muted"></i>Accesos Rápidos a Módulos

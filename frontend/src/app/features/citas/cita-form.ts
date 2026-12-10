@@ -135,8 +135,18 @@ export class CitaFormComponent {
               " enviada. Nos comunicaremos contigo para confirmarla.",
           );
           this.form.reset({ doctorId: null, tratamientoId: null });
-          const u = this.auth.usuario();
-          if (u?.dni) this.form.patchValue(u);
+          const usuario = this.auth.usuario();
+          if (usuario?.dni) {
+            this.form.patchValue(usuario);
+          } else if (usuario) {
+            this.api.perfil().subscribe({
+              next: (perfil) => {
+                this.auth.actualizarUsuario(perfil);
+                this.form.patchValue(perfil);
+              },
+              error: (e) => this.error.set(aplicarErrores(this.form, e)),
+            });
+          }
         },
         error: (e) => this.error.set(aplicarErrores(this.form, e)),
       });

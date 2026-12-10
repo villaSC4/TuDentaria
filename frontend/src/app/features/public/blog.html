@@ -5,166 +5,87 @@
   </div>
 </section>
 
-<section class="blog-section container py-5">
-  <div class="row g-4 justify-content-center services-grid">
-    <div
-      class="col-md-4 text-center d-flex flex-column align-items-center service-card"
-    >
-      <div
-        class="p-4 w-100 bg-body-tertiary border-0 shadow-sm"
-        style="min-height: 520px; border-radius: 8px"
-      >
-        <div
-          class="mb-4 border border-dark overflow-hidden mx-auto"
-          style="max-width: 90%"
-        >
+<section class="blog-section py-5">
+  <div class="container">
+    <div class="blog-card-grid">
+      <div class="blog-card-item">
+        <article class="care-card blog-card">
           <img
             src="/img/blog1.jpg"
             alt="Salud de las encías"
-            class="img-fluid w-100"
-            style="aspect-ratio: 4 / 5; object-fit: cover"
+            class="blog-card-image"
           />
-        </div>
-        <div class="card-content">
-          <span
-            class="d-block text-muted mb-2 small fw-semibold blog-meta"
-            style="letter-spacing: 0.5px"
-          >
+          <span class="care-card-meta">
             15 de Nov, 2025 | Dra. Flores
           </span>
-          <h5 class="fw-bold mb-2 px-2">
+          <h5 class="care-card-title">
             La Importancia Oculta de la Salud de las Encías
           </h5>
-          <p class="text-muted px-2" style="font-size: 0.85rem">
+          <p class="care-card-description">
             Muchos se centran solo en los dientes, pero las encías son la base
             de tu sonrisa. Aprende a cuidarlas...
           </p>
-        </div>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalEncías"
+          >
+            LEER MÁS <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
-      <button
-        class="btn btn-outline-dark mt-3 px-4 fw-bold rounded-1 btn-card"
-        data-bs-toggle="modal"
-        data-bs-target="#modalEncías"
-        style="transition: 0.3s"
-        (mouseenter)="
-          $any($event.currentTarget).style.backgroundColor = '#00BCD4';
-          $any($event.currentTarget).style.borderColor = '#00BCD4';
-          $any($event.currentTarget).style.color = 'white'
-        "
-        (mouseleave)="
-          $any($event.currentTarget).style.backgroundColor = 'transparent';
-          $any($event.currentTarget).style.borderColor = '#212529';
-          $any($event.currentTarget).style.color = '#212529'
-        "
-      >
-        LEER MÁS
-      </button>
-    </div>
 
-    <div
-      class="col-md-4 text-center d-flex flex-column align-items-center service-card"
-    >
-      <div
-        class="p-4 w-100 bg-body-tertiary border-0 shadow-sm"
-        style="min-height: 520px; border-radius: 8px"
-      >
-        <div
-          class="mb-4 border border-dark overflow-hidden mx-auto"
-          style="max-width: 90%"
-        >
+      <div class="blog-card-item">
+        <article class="care-card blog-card">
           <img
             src="/img/blog2.jpg"
             alt="Muela del juicio"
-            class="img-fluid w-100"
-            style="aspect-ratio: 4 / 5; object-fit: cover"
+            class="blog-card-image"
           />
-        </div>
-        <div class="card-content">
-          <span
-            class="d-block text-muted mb-2 small fw-semibold blog-meta"
-            style="letter-spacing: 0.5px"
-          >
+          <span class="care-card-meta">
             10 de Nov, 2025 | Dr. Huaranca
           </span>
-          <h5 class="fw-bold mb-2 px-2">
+          <h5 class="care-card-title">
             ¿Qué esperar de una extracción de muela del juicio?
           </h5>
-          <p class="text-muted px-2" style="font-size: 0.85rem">
+          <p class="care-card-description">
             Todo lo que necesitas saber sobre el procedimiento, el antes y el
             después para una recuperación rápida...
           </p>
-        </div>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalMJ"
+          >
+            LEER MÁS <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
-      <button
-        class="btn btn-outline-dark mt-3 px-4 fw-bold rounded-1 btn-card"
-        data-bs-toggle="modal"
-        data-bs-target="#modalMJ"
-        style="transition: 0.3s"
-        (mouseenter)="
-          $any($event.currentTarget).style.backgroundColor = '#00BCD4';
-          $any($event.currentTarget).style.borderColor = '#00BCD4';
-          $any($event.currentTarget).style.color = 'white'
-        "
-        (mouseleave)="
-          $any($event.currentTarget).style.backgroundColor = 'transparent';
-          $any($event.currentTarget).style.borderColor = '#212529';
-          $any($event.currentTarget).style.color = '#212529'
-        "
-      >
-        LEER MÁS
-      </button>
-    </div>
 
-    <div
-      class="col-md-4 text-center d-flex flex-column align-items-center service-card"
-    >
-      <div
-        class="p-4 w-100 bg-body-tertiary border-0 shadow-sm"
-        style="min-height: 520px; border-radius: 8px"
-      >
-        <div
-          class="mb-4 border border-dark overflow-hidden mx-auto"
-          style="max-width: 90%"
-        >
+      <div class="blog-card-item">
+        <article class="care-card blog-card">
           <img
             src="/img/estetica.jpg"
             alt="Diseño de sonrisa"
-            class="img-fluid w-100"
-            style="aspect-ratio: 4 / 5; object-fit: cover"
+            class="blog-card-image"
           />
-        </div>
-        <div class="card-content">
-          <span
-            class="d-block text-muted mb-2 small fw-semibold blog-meta"
-            style="letter-spacing: 0.5px"
-          >
+          <span class="care-card-meta">
             05 de Nov, 2025 | Dra. Jimenez
           </span>
-          <h5 class="fw-bold mb-2 px-2">Carillas Dentales: La Guía Completa</h5>
-          <p class="text-muted px-2" style="font-size: 0.85rem">
+          <h5 class="care-card-title">Carillas Dentales: La Guía Completa</h5>
+          <p class="care-card-description">
             Desde el material hasta el procedimiento, descubre si las carillas
             son la opción correcta para tu design de sonrisa...
           </p>
-        </div>
+          <button
+            class="care-card-link"
+            data-bs-toggle="modal"
+            data-bs-target="#modalcarillas"
+          >
+            LEER MÁS <span aria-hidden="true">→</span>
+          </button>
+        </article>
       </div>
-      <button
-        class="btn btn-outline-dark mt-3 px-4 fw-bold rounded-1 btn-card"
-        data-bs-toggle="modal"
-        data-bs-target="#modalcarillas"
-        style="transition: 0.3s"
-        (mouseenter)="
-          $any($event.currentTarget).style.backgroundColor = '#00BCD4';
-          $any($event.currentTarget).style.borderColor = '#00BCD4';
-          $any($event.currentTarget).style.color = 'white'
-        "
-        (mouseleave)="
-          $any($event.currentTarget).style.backgroundColor = 'transparent';
-          $any($event.currentTarget).style.borderColor = '#212529';
-          $any($event.currentTarget).style.color = '#212529'
-        "
-      >
-        LEER MÁS
-      </button>
     </div>
   </div>
 </section>

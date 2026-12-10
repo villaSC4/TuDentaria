@@ -67,8 +67,9 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/api/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/registro", "/api/citas").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/doctores", "/api/doctores/*", "/api/tratamientos", "/api/tratamientos/*", "/api/especialidades").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/registro", "/api/auth/google", "/api/citas").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/auth/google/config").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/doctores", "/api/doctores/*", "/api/tratamientos", "/api/tratamientos/*", "/api/especialidades", "/api/especialidades/*", "/api/blog/publicaciones", "/api/blog/publicaciones/*").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/perfil/**", "/api/citas/mias").authenticated()
                         .anyRequest().hasRole("ADMIN")

@@ -33,6 +33,9 @@ public class Tratamiento {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal precio;
 
+    @Column(precision = 10, scale = 2)
+    private BigDecimal costo = BigDecimal.ZERO;
+
     @jakarta.validation.constraints.Min(1)
     private Integer duracionMinutos;
 
@@ -61,6 +64,9 @@ public class Tratamiento {
 
     public BigDecimal getPrecio() { return precio; }
     public void setPrecio(BigDecimal precio) { this.precio = precio; }
+
+    public BigDecimal getCosto() { return costo; }
+    public void setCosto(BigDecimal costo) { this.costo = costo; }
 
     public Integer getDuracionMinutos() { return duracionMinutos; }
     public void setDuracionMinutos(Integer duracionMinutos) { this.duracionMinutos = duracionMinutos; }

@@ -1,10 +1,8 @@
-<div
-  class="container d-flex justify-content-center align-items-center min-vh-100"
->
+<div class="container d-flex justify-content-center align-items-center min-vh-100 py-4">
   <div
-    class="card p-4 md-p-5 border-0 bg-white"
+    class="card p-4 p-md-5 border-0 bg-white"
     style="
-      max-width: 440px;
+      max-width: 480px;
       width: 100%;
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
@@ -23,10 +21,18 @@
         class="h4 fw-bold mt-4 mb-1 text-uppercase"
         style="color: #1f4b61; letter-spacing: 1px"
       >
-        Iniciar Sesión
+        @if (paso() === "registro") {
+          Crear Cuenta
+        } @else {
+          Iniciar Sesión
+        }
       </h1>
       <p class="text-muted small">
-        Ingresa tus credenciales para acceder a tu cuenta clínica
+        @if (paso() === "registro") {
+          Completa tus datos para crear tu cuenta clínica
+        } @else {
+          Ingresa tu correo y contraseña para acceder
+        }
       </p>
     </div>
 
@@ -48,104 +54,256 @@
         <i class="fas fa-info-circle me-1"></i>{{ exito() }}
       </div>
     }
-    <form
-      [formGroup]="form"
-      (ngSubmit)="guardar()"
-      novalidate
-      method="POST"
-      class="mt-2"
-    >
-      <div class="mb-3">
-        <label for="email" class="form-label small fw-semibold text-secondary"
-          >Correo Electrónico</label
-        >
-        <div class="input-group">
-          <span
-            class="input-group-text bg-light border-end-0 rounded-start-2 text-muted"
-            ><i class="far fa-envelope"></i
-          ></span>
-          <input
-            type="email"
-            id="email"
-            formControlName="email"
-            name="username"
-            class="form-control bg-light border-start-0 rounded-end-2 py-2"
-            placeholder="ejemplo&#64;correo.com"
-            required
-            style="font-size: 0.9rem"
-          />
-        </div>
-        <app-field-error [control]="form.controls.email" />
-      </div>
 
-      <div class="mb-4">
-        <label
-          for="password"
-          class="form-label small fw-semibold text-secondary"
-          >Contraseña</label
-        >
-        <div class="input-group">
-          <span
-            class="input-group-text bg-light border-end-0 rounded-start-2 text-muted"
-            ><i class="fas fa-lock"></i
-          ></span>
-          <input
-            [type]="mostrarPassword() ? 'text' : 'password'"
-            id="password"
-            formControlName="password"
-            name="password"
-            class="form-control bg-light border-start-0 py-2"
-            placeholder="••••••••"
-            required
-            style="font-size: 0.9rem"
-          />
-          <button
-            class="input-group-text bg-light border-start-0 rounded-end-2 text-muted"
-            type="button"
-            (click)="mostrarPassword.set(!mostrarPassword())"
-            [attr.aria-label]="
-              mostrarPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'
-            "
-            [attr.aria-pressed]="mostrarPassword()"
+    @if (paso() !== "registro") {
+      <app-google-sign-in (credential)="ingresarConGoogle($event)" />
+      <div class="d-flex align-items-center gap-3 text-muted small mb-3">
+        <hr class="flex-grow-1 my-0" />
+        <span>o</span>
+        <hr class="flex-grow-1 my-0" />
+      </div>
+      <form
+        [formGroup]="passwordForm"
+        (ngSubmit)="ingresarConPassword()"
+        novalidate
+      >
+        <div class="mb-3">
+          <label for="email" class="form-label small fw-semibold text-secondary"
+            >Correo Electrónico</label
           >
-            <i
-              id="eyeIcon"
-              class="far"
-              [class.fa-eye]="!mostrarPassword()"
-              [class.fa-eye-slash]="mostrarPassword()"
-            ></i>
+          <div class="input-group">
+            <span
+              class="input-group-text bg-light border-end-0 rounded-start-2 text-muted"
+              ><i class="far fa-envelope"></i
+            ></span>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-control bg-light border-start-0 rounded-end-2 py-2"
+              placeholder="ejemplo&#64;correo.com"
+              autocomplete="email"
+              required
+              style="font-size: 0.9rem"
+            />
+          </div>
+          <app-field-error [control]="passwordForm.controls.email" />
+        </div>
+        <div class="mb-3">
+          <label
+            for="loginPassword"
+            class="form-label small fw-semibold text-secondary"
+            >Contraseña</label
+          >
+          <div class="input-group">
+            <input
+              [type]="mostrarPassword() ? 'text' : 'password'"
+              id="loginPassword"
+              formControlName="password"
+              class="form-control bg-light py-2"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              class="input-group-text bg-light text-muted"
+              type="button"
+              (click)="mostrarPassword.set(!mostrarPassword())"
+              [attr.aria-label]="
+                mostrarPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'
+              "
+              [attr.aria-pressed]="mostrarPassword()"
+            >
+              <i
+                class="far"
+                [class.fa-eye]="!mostrarPassword()"
+                [class.fa-eye-slash]="mostrarPassword()"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+          <app-field-error [control]="passwordForm.controls.password" />
+        </div>
+        <button
+          type="submit"
+          [disabled]="enviando()"
+          class="btn w-100 py-2 fw-bold text-white rounded-2"
+          style="background-color: #0d6efd; border-color: #0d6efd"
+        >
+          @if (enviando()) {
+            Verificando credenciales...
+          } @else {
+            Iniciar sesión
+          }
+        </button>
+        <div class="text-center mt-3">
+          <span class="small text-muted">¿No tienes una cuenta? </span>
+          <button
+            type="button"
+            class="btn btn-link btn-sm fw-bold text-decoration-none p-0"
+            style="color: #00a7bd"
+            (click)="irAlRegistro()"
+          >
+            Crear cuenta
           </button>
         </div>
-        <app-field-error [control]="form.controls.password" />
-      </div>
-
-      <button
-        type="submit"
-        aria-label="Ingresar"
-        [disabled]="enviando()"
-        class="btn btn-dark w-100 py-2.5 fw-bold text-uppercase mb-3 rounded-2 shadow-sm"
-        style="
-          background-color: #1f4b61;
-          border-color: #1f4b61;
-          transition: 0.3s;
-          font-size: 0.9rem;
-          letter-spacing: 0.5px;
-        "
+      </form>
+    } @else {
+      <form
+        [formGroup]="registroForm"
+        (ngSubmit)="crearCuenta()"
+        novalidate
+        class="mt-1"
       >
-        <i class="fas fa-sign-in-alt me-2"></i> Ingresar
-      </button>
+        <div class="mb-3">
+          <label
+            for="registroEmail"
+            class="form-label small fw-semibold text-secondary"
+            >Correo Electrónico</label
+          >
+          <input
+            type="email"
+            id="registroEmail"
+            [value]="passwordForm.controls.email.value"
+            class="form-control bg-light py-2"
+            readonly
+          />
+        </div>
 
-      <div class="text-center mt-3 border-top pt-3">
-        <span class="small text-muted"
-          >¿Aún no tienes cuenta con nosotros?
-        </span>
-        <a
-          routerLink="/registro"
-          class="small fw-bold text-decoration-none"
-          style="color: #00bcd4"
-          >Regístrate aquí</a
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="nombre" class="form-label small fw-semibold text-secondary"
+              >Nombre</label
+            >
+            <input
+              type="text"
+              id="nombre"
+              formControlName="nombre"
+              class="form-control bg-light py-2"
+              autocomplete="given-name"
+              required
+            />
+            <app-field-error [control]="registroForm.controls.nombre" />
+          </div>
+          <div class="col-md-6">
+            <label
+              for="apellido"
+              class="form-label small fw-semibold text-secondary"
+              >Apellido</label
+            >
+            <input
+              type="text"
+              id="apellido"
+              formControlName="apellido"
+              class="form-control bg-light py-2"
+              autocomplete="family-name"
+              required
+            />
+            <app-field-error [control]="registroForm.controls.apellido" />
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="dni" class="form-label small fw-semibold text-secondary"
+              >DNI (8 dígitos)</label
+            >
+            <input
+              type="text"
+              id="dni"
+              formControlName="dni"
+              maxlength="8"
+              inputmode="numeric"
+              autocomplete="off"
+              class="form-control bg-light py-2"
+              required
+            />
+            <app-field-error [control]="registroForm.controls.dni" />
+          </div>
+          <div class="col-md-6">
+            <label
+              for="telefono"
+              class="form-label small fw-semibold text-secondary"
+              >Celular (9 dígitos)</label
+            >
+            <input
+              type="tel"
+              id="telefono"
+              formControlName="telefono"
+              maxlength="9"
+              inputmode="numeric"
+              autocomplete="tel"
+              class="form-control bg-light py-2"
+              required
+            />
+            <app-field-error [control]="registroForm.controls.telefono" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label
+            for="registroPassword"
+            class="form-label small fw-semibold text-secondary"
+            >Contraseña</label
+          >
+          <input
+            type="password"
+            id="registroPassword"
+            formControlName="password"
+            class="form-control bg-light py-2"
+            autocomplete="new-password"
+            required
+          />
+          <app-field-error [control]="registroForm.controls.password" />
+        </div>
+
+        <div class="mb-3">
+          <label
+            for="confirmarPassword"
+            class="form-label small fw-semibold text-secondary"
+            >Confirmar contraseña</label
+          >
+          <input
+            type="password"
+            id="confirmarPassword"
+            formControlName="confirmarPassword"
+            class="form-control bg-light py-2"
+            autocomplete="new-password"
+            required
+          />
+          <app-field-error [control]="registroForm.controls.confirmarPassword" />
+        </div>
+        @if (
+          registroForm.hasError("noCoincide") &&
+          registroForm.controls.confirmarPassword.touched
+        ) {
+          <p class="text-danger small" role="alert">
+            Las contraseñas no coinciden.
+          </p>
+        }
+
+        <button
+          type="submit"
+          [disabled]="enviando()"
+          class="btn w-100 py-2 fw-bold text-white rounded-2"
+          style="background-color: #1f4b61; border-color: #1f4b61"
         >
-      </div>
-    </form>
+          @if (enviando()) {
+            Creando cuenta...
+          } @else {
+            Crear cuenta e ingresar
+          }
+        </button>
+        <div class="text-center mt-3">
+          <span class="small text-muted">¿Ya tienes una cuenta? </span>
+          <button
+            type="button"
+            class="btn btn-link btn-sm fw-bold text-decoration-none p-0"
+            (click)="volverAlLogin()"
+          >
+            Iniciar sesión
+          </button>
+        </div>
+      </form>
+    }
   </div>
 </div>

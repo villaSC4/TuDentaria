@@ -10,8 +10,10 @@ import com.utp.tudentaria.model.Usuario;
 import com.utp.tudentaria.repository.RolRepository;
 import com.utp.tudentaria.repository.UsuarioRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.HashSet;
 import java.util.List;
@@ -53,6 +55,11 @@ public class UsuarioService {
     }
 
     @Transactional(readOnly = true)
+    public Optional<Usuario> buscarPorId(Integer id) {
+        return usuarioRepository.findById(id);
+    }
+
+    @Transactional(readOnly = true)
     public List<Rol> listarRoles() {
         return rolRepository.findAll();
     }
@@ -68,10 +75,10 @@ public class UsuarioService {
         String email = dto.getEmail().trim().toLowerCase();
 
         if (usuarioRepository.findByEmailIgnoreCase(email).isPresent()) {
-            throw new NegocioException("email", "El correo ya está registrado.");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "El correo ya está registrado.");
         }
         if (usuarioRepository.existsByPacienteDni(dto.getDni())) {
-            throw new NegocioException("dni", "Ya existe una cuenta registrada con ese DNI.");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe una cuenta registrada con ese DNI.");
         }
 
         Paciente paciente = pacienteService.obtenerOCrear(dto.getDni(), dto.getNombre().trim(),
@@ -121,6 +128,19 @@ public class UsuarioService {
         return emailCambio;
     }
 
+    public void vincularPaciente(String email, Paciente paciente) {
+        Usuario usuario = usuarioRepository.findByEmailIgnoreCase(email)
+                .orElseThrow(() -> new NegocioException("Usuario no encontrado."));
+        if (usuario.getPaciente() != null) {
+            return;
+        }
+        if (usuarioRepository.existsByPacienteId(paciente.getId())) {
+            throw new NegocioException("dni", "Ese paciente ya está vinculado a otra cuenta.");
+        }
+        usuario.setPaciente(paciente);
+        usuarioRepository.save(usuario);
+    }
+
     // ---------- Administración de cuentas ----------
 
     public void guardarDesdeAdmin(UsuarioAdminForm form) {
@@ -139,21 +159,24 @@ public class UsuarioService {
                 throw new NegocioException("password", "La contraseña es obligatoria para una cuenta nueva.");
             }
             if (usuarioRepository.findByEmailIgnoreCase(email).isPresent()) {
-                throw new NegocioException("email", "El correo ya está registrado.");
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "El correo ya está registrado.");
             }
             usuario = new Usuario();
         } else {
             usuario = usuarioRepository.findById(form.getId())
-                    .orElseThrow(() -> new NegocioException("La cuenta que intentas editar no existe."));
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                            "La cuenta que intentas editar no existe."));
             Optional<Usuario> enUso = usuarioRepository.findByEmailIgnoreCase(email);
             if (enUso.isPresent() && !enUso.get().getId().equals(usuario.getId())) {
-                throw new NegocioException("email", "El correo ya está registrado por otra cuenta.");
+                throw new ResponseStatusException(HttpStatus.CONFLICT,
+                        "El correo ya está registrado por otra cuenta.");
             }
             // No permitir quitar el rol ADMIN al último administrador.
             boolean eraAdmin = tieneRol(usuario, ROL_ADMIN);
             if (eraAdmin && !ROL_ADMIN.equals(rol.getNombre())
                     && usuarioRepository.countByRoles_Nombre(ROL_ADMIN) <= 1) {
-                throw new NegocioException("idRol", "No puedes quitar el rol al único administrador del sistema.");
+                throw new ResponseStatusException(HttpStatus.CONFLICT,
+                        "No puedes quitar el rol al único administrador del sistema.");
             }
         }
 
@@ -171,12 +194,13 @@ public class UsuarioService {
 
     public void eliminar(Integer id, String emailActual) {
         Usuario usuario = usuarioRepository.findById(id)
-                .orElseThrow(() -> new NegocioException("La cuenta no existe."));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "La cuenta no existe."));
         if (usuario.getEmail().equalsIgnoreCase(emailActual)) {
-            throw new NegocioException("No puedes eliminar tu propia cuenta.");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "No puedes eliminar tu propia cuenta.");
         }
         if (tieneRol(usuario, ROL_ADMIN) && usuarioRepository.countByRoles_Nombre(ROL_ADMIN) <= 1) {
-            throw new NegocioException("No puedes eliminar al único administrador del sistema.");
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "No puedes eliminar al único administrador del sistema.");
         }
         usuarioRepository.delete(usuario);
     }

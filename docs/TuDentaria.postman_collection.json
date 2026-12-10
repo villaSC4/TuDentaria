@@ -1,0 +1,801 @@
+{
+  "info": {
+    "_postman_id": "d0a81dd0-0492-4c0c-855e-5e1ab0cbf012",
+    "name": "TuDentaria REST API",
+    "description": "Colección de todos los endpoints REST actuales. Configura baseUrl y las variables de credenciales localmente. Para las rutas privadas, ejecuta POST /api/auth/login con una cuenta autorizada; el script guarda accessToken en token y la colección lo envía como Bearer. No se incluyen contraseñas reales. Las lecturas de doctores, tratamientos, especialidades y publicaciones del blog son públicas; las escrituras y rutas /api/admin requieren rol ADMIN.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "GET Configuración de Google",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/google/config"
+          }
+        },
+        {
+          "name": "POST Iniciar sesión y guardar token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  if (body.accessToken) pm.collectionVariables.set('token', body.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "POST Iniciar sesión con Google",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"credential\": \"{{googleCredential}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/auth/google"
+          }
+        },
+        {
+          "name": "POST Registrar usuario",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Nombre de ejemplo\",\n  \"apellido\": \"Apellido de ejemplo\",\n  \"dni\": \"12345678\",\n  \"telefono\": \"900000000\",\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{newPassword}}\",\n  \"confirmarPassword\": \"{{newPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/auth/registro"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Perfil",
+      "item": [
+        {
+          "name": "GET Mi perfil",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/perfil"
+          }
+        },
+        {
+          "name": "PUT Actualizar mi perfil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Nombre actualizado\",\n  \"apellido\": \"Apellido actualizado\",\n  \"email\": \"{{userEmail}}\",\n  \"telefono\": \"900000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/perfil"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Citas de paciente",
+      "item": [
+        {
+          "name": "POST Solicitar cita",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Paciente de ejemplo\",\n  \"apellido\": \"Apellido de ejemplo\",\n  \"dni\": \"12345678\",\n  \"telefono\": \"900000000\",\n  \"email\": \"paciente@example.com\",\n  \"tratamientoId\": 1,\n  \"doctorId\": 1,\n  \"fecha\": \"2027-01-15\",\n  \"hora\": \"10:00\",\n  \"motivo\": \"Consulta general\",\n  \"notas\": \"Notas opcionales\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/citas"
+          }
+        },
+        {
+          "name": "GET Mis citas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/citas/mias"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctores",
+      "item": [
+        {
+          "name": "GET Listar doctores",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/doctores"
+          }
+        },
+        {
+          "name": "GET Doctor por ID",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/doctores/{{doctorId}}"
+          }
+        },
+        {
+          "name": "POST Crear doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Dr. Ejemplo\",\n  \"especialidad\": \"Odontología general\",\n  \"especialidadObj\": { \"id\": 1 },\n  \"imagen\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/doctores"
+          }
+        },
+        {
+          "name": "PUT Actualizar doctor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Dr. Ejemplo actualizado\",\n  \"especialidad\": \"Odontología general\",\n  \"especialidadObj\": { \"id\": 1 },\n  \"imagen\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/doctores/{{doctorId}}"
+          }
+        },
+        {
+          "name": "DELETE Eliminar doctor",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/doctores/{{doctorId}}"
+          }
+        },
+        {
+          "name": "POST Cargar foto de doctor",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/admin/doctores/{{doctorId}}/foto"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tratamientos",
+      "item": [
+        {
+          "name": "GET Listar tratamientos",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/tratamientos"
+          }
+        },
+        {
+          "name": "GET Tratamiento por ID",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/tratamientos/{{tratamientoId}}"
+          }
+        },
+        {
+          "name": "POST Crear tratamiento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Limpieza dental\",\n  \"descripcion\": \"Ejemplo de tratamiento\",\n  \"precio\": 100.00,\n  \"costo\": 35.00,\n  \"duracionMinutos\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/tratamientos"
+          }
+        },
+        {
+          "name": "PUT Actualizar tratamiento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Limpieza dental actualizada\",\n  \"descripcion\": \"Descripción actualizada\",\n  \"precio\": 110.00,\n  \"costo\": 40.00,\n  \"duracionMinutos\": 35\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/tratamientos/{{tratamientoId}}"
+          }
+        },
+        {
+          "name": "DELETE Eliminar tratamiento",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/tratamientos/{{tratamientoId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Especialidades",
+      "item": [
+        {
+          "name": "GET Listar especialidades",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/especialidades"
+          }
+        },
+        {
+          "name": "GET Especialidad por ID",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/especialidades/{{especialidadId}}"
+          }
+        },
+        {
+          "name": "POST Crear especialidad",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ortodoncia\",\n  \"descripcion\": \"Especialidad de ejemplo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/especialidades"
+          }
+        },
+        {
+          "name": "PUT Actualizar especialidad",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ortodoncia actualizada\",\n  \"descripcion\": \"Descripción actualizada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/especialidades/{{especialidadId}}"
+          }
+        },
+        {
+          "name": "DELETE Eliminar especialidad",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/especialidades/{{especialidadId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publicaciones del blog",
+      "item": [
+        {
+          "name": "GET Listar publicaciones",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/blog/publicaciones"
+          }
+        },
+        {
+          "name": "GET Publicación por ID",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/blog/publicaciones/{{publicacionId}}"
+          }
+        },
+        {
+          "name": "POST Crear publicación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Consejos de salud dental\",\n  \"contenido\": \"Contenido de ejemplo para el artículo.\",\n  \"imagenUrl\": \"https://example.com/imagen.jpg\",\n  \"autorId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/blog/publicaciones"
+          }
+        },
+        {
+          "name": "PUT Actualizar publicación",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Consejos actualizados\",\n  \"contenido\": \"Contenido actualizado de ejemplo.\",\n  \"imagenUrl\": \"\",\n  \"autorId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/blog/publicaciones/{{publicacionId}}"
+          }
+        },
+        {
+          "name": "DELETE Eliminar publicación",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/blog/publicaciones/{{publicacionId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administración",
+      "item": [
+        {
+          "name": "GET Resumen del dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/resumen"
+          }
+        },
+        {
+          "name": "GET Analítica del dashboard con filtros",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/analitica?desde={{desde}}&hasta={{hasta}}"
+          }
+        },
+        {
+          "name": "GET Descargar Excel de analítica",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/analitica/excel?desde={{desde}}&hasta={{hasta}}"
+          }
+        },
+        {
+          "name": "GET Listar usuarios",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/usuarios"
+          }
+        },
+        {
+          "name": "GET Usuario por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/usuarios/{{usuarioId}}"
+          }
+        },
+        {
+          "name": "GET Listar roles",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/roles"
+          }
+        },
+        {
+          "name": "POST Crear usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Nombre de ejemplo\",\n  \"apellido\": \"Apellido de ejemplo\",\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{newPassword}}\",\n  \"idRol\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/admin/usuarios"
+          }
+        },
+        {
+          "name": "PUT Actualizar usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Nombre actualizado\",\n  \"apellido\": \"Apellido actualizado\",\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"\",\n  \"idRol\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/admin/usuarios/{{usuarioId}}"
+          }
+        },
+        {
+          "name": "DELETE Eliminar usuario",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/usuarios/{{usuarioId}}"
+          }
+        },
+        {
+          "name": "GET Listar pacientes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/pacientes"
+          }
+        },
+        {
+          "name": "GET Paciente por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/pacientes/{{pacienteId}}"
+          }
+        },
+        {
+          "name": "POST Crear paciente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Paciente de ejemplo\",\n  \"apellido\": \"Apellido de ejemplo\",\n  \"dni\": \"12345678\",\n  \"telefono\": \"900000000\",\n  \"email\": \"paciente@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/admin/pacientes"
+          }
+        },
+        {
+          "name": "PUT Actualizar paciente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Paciente actualizado\",\n  \"apellido\": \"Apellido de ejemplo\",\n  \"dni\": \"12345678\",\n  \"telefono\": \"900000000\",\n  \"email\": \"paciente@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/admin/pacientes/{{pacienteId}}"
+          }
+        },
+        {
+          "name": "DELETE Eliminar paciente",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/pacientes/{{pacienteId}}"
+          }
+        },
+        {
+          "name": "GET Listar citas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/citas"
+          }
+        },
+        {
+          "name": "GET Cita por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/citas/{{citaId}}"
+          }
+        },
+        {
+          "name": "PATCH Actualizar estado de cita",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"ACEPTADA\",\n  \"notas\": \"Cita confirmada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/admin/citas/{{citaId}}"
+          }
+        },
+        {
+          "name": "DELETE Eliminar cita",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/citas/{{citaId}}"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "googleCredential",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "desde",
+      "value": "2025-01-01",
+      "type": "string"
+    },
+    {
+      "key": "hasta",
+      "value": "2026-12-31",
+      "type": "string"
+    },
+    {
+      "key": "doctorId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "tratamientoId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "especialidadId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "publicacionId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "usuarioId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "pacienteId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "citaId",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}

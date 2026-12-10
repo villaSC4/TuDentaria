@@ -6,5 +6,6 @@ import { RouterLink } from "@angular/router";
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: "./servicios.html",
+  styleUrl: "./servicios.css",
 })
 export class ServiciosComponent {}

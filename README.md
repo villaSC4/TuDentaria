@@ -55,7 +55,38 @@ npm start
 
 El perfil `local` utiliza **H2 en memoria** con datos de demostración; reiniciar elimina los cambios de esa base. El administrador de ese perfil es `admin@tudentaria.com` / `Admin123!`.
 
+### Ejecutar con MySQL
+
+El perfil `local` usa H2 y pierde los datos al reiniciar. Para conservar los datos con MySQL 8:
+
+1. Importar el respaldo, que crea la base `tudentaria` con datos de demostración:
+
+```sh
+mysql -u root -p < docs/tudentaria.sql
+```
+
+2. Definir las variables de entorno antes de iniciar el backend (Git Bash o Linux):
+
+```sh
+export SPRING_PROFILES_ACTIVE=default
+export SPRING_DATASOURCE_USERNAME='tu-usuario'
+export SPRING_DATASOURCE_PASSWORD='tu-contraseña'
+export JWT_SECRET='una-clave-larga-inventada'
+export SEED_DEMO=false
+cd backend
+./mvnw spring-boot:run
+```
+
+En PowerShell, usar `$env:NOMBRE="valor"` en lugar de `export`. Por defecto el backend se conecta a `localhost:3306/tudentaria`. Para otro host o puerto, definir `SPRING_DATASOURCE_URL`.
+
+`SEED_DEMO=false` evita duplicar los datos de demostración al arrancar. Para crear un administrador propio, definir también `ADMIN_EMAIL` y `ADMIN_PASSWORD`.
+
 No es necesario instalar Tomcat aparte: Spring Boot incluye su servidor embebido. `npm start` inicia únicamente Angular.
+
+### Acceso con Google
+
+Para habilitar el botón oficial “Continuar con Google”, crea un ID de cliente OAuth 2.0 de tipo **Aplicación web** en Google Cloud Console, agrega `http://localhost:4200` y `http://127.0.0.1:4200` como orígenes de JavaScript autorizados y define `GOOGLE_CLIENT_ID` en el entorno del backend. Para otros dominios, agrega el origen de Angular a Google y a `FRONTEND_ORIGINS` del backend. Compose lee la variable desde `.env`; al ejecutar Spring directamente en PowerShell, establécela antes de arrancar: `$env:GOOGLE_CLIENT_ID="tu-client-id"; .\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=local`. El backend verifica los ID tokens de Google antes de iniciar sesión. Las cuentas nuevas se crean con el nombre y correo verificados de Google; DNI y celular se completan cuando se soliciten para una cita.
+Mientras la pantalla de consentimiento esté en modo "Prueba", solo pueden ingresar con Google las cuentas agregadas como usuarios de prueba en Google Cloud. Quien clone el proyecto debe crear su propio ID de cliente o iniciar sesión con correo y contraseña.
 
 ## Visual Studio Code
 

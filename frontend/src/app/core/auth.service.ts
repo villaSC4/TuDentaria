@@ -22,10 +22,23 @@ export class AuthService {
     catch { return null; }
   }
   login(data:{email:string;password:string}) {
-    return this.http.post<LoginResponse>('/api/auth/login',data).pipe(tap(result => {
-      sessionStorage.setItem('tudentaria.auth', JSON.stringify({...result, expiresAt:Date.now()+result.expiresIn*1000}));
-      this.usuario.set(result.usuario);
-    }));
+    return this.http.post<LoginResponse>('/api/auth/login',data).pipe(tap(result => this.guardarSesion(result)));
+  }
+  loginConGoogle(credential:string) {
+    return this.http.post<LoginResponse>('/api/auth/google',{credential}).pipe(tap(result => this.guardarSesion(result)));
+  }
+  redirigirTrasLogin(returnUrl?:string|null) {
+    void this.router.navigateByUrl(
+      returnUrl?.startsWith('/') && !returnUrl.startsWith('//')
+        ? returnUrl
+        : this.esAdmin()
+          ? '/admin'
+          : '/perfil',
+    );
+  }
+  private guardarSesion(result:LoginResponse) {
+    sessionStorage.setItem('tudentaria.auth', JSON.stringify({...result, expiresAt:Date.now()+result.expiresIn*1000}));
+    this.usuario.set(result.usuario);
   }
   actualizarUsuario(usuario:Usuario) {
     this.usuario.set(usuario);

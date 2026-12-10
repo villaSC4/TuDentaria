@@ -16,10 +16,29 @@ public class AuthRestController {
     private final AuthenticationManager authenticationManager;
     private final TokenService tokens;
     private final UsuarioService usuarios;
-    public AuthRestController(AuthenticationManager authenticationManager, TokenService tokens, UsuarioService usuarios) {
-        this.authenticationManager = authenticationManager; this.tokens = tokens; this.usuarios = usuarios;
+    private final GoogleAuthService googleAuth;
+    public AuthRestController(AuthenticationManager authenticationManager, TokenService tokens,
+                              UsuarioService usuarios, GoogleAuthService googleAuth) {
+        this.authenticationManager = authenticationManager;
+        this.tokens = tokens;
+        this.usuarios = usuarios;
+        this.googleAuth = googleAuth;
     }
     public record Login(@NotBlank @Email String email, @NotBlank @Size(max=72) String password) {}
+    public record GoogleLogin(@NotBlank @Size(max=8192) String credential) {}
+
+    @GetMapping("/google/config")
+    public ResponseEntity<?> googleConfig() {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(Map.of("clientId", googleAuth.clientId()));
+    }
+
+    @PostMapping("/google")
+    public ResponseEntity<?> loginWithGoogle(@Valid @RequestBody GoogleLogin login) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(googleAuth.autenticar(login.credential()));
+    }
+
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody Login login) {
         try {

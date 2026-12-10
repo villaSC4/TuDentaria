@@ -258,6 +258,13 @@
         <i class="fas fa-user-plus me-2"></i> Registrarme
       </button>
 
+      <div class="d-flex align-items-center gap-3 text-muted small mb-3">
+        <hr class="flex-grow-1 my-0" />
+        <span>o</span>
+        <hr class="flex-grow-1 my-0" />
+      </div>
+      <app-google-sign-in (credential)="ingresarConGoogle($event)" />
+
       <div class="text-center mt-3 border-top pt-3">
         <span class="small text-muted">¿Ya tienes una cuenta creada? </span>
         <a
